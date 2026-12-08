@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Someone</title>
+  <title>New Tab</title>
   <style>
     #storyDialog {
       border: none;
@@ -14,21 +14,25 @@
       max-width: 450px;
       background: #ffffff;
     }
+
     #storyDialog::backdrop {
       background: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(2px);
     }
+
     #dialogText p {
       margin: 12px 0;
       line-height: 1.5;
       font-size: 16px;
       animation: fadeIn 0.3s ease-in-out forwards;
     }
+
     .dialog-controls {
       display: flex;
       justify-content: flex-end;
       margin-top: 20px;
     }
+
     #nextBtn {
       padding: 10px 20px;
       background: #007bff;
@@ -41,89 +45,103 @@
       display: inline-block;
       transition: background 0.2s;
     }
+
     #nextBtn:hover {
       background: #0056b3;
     }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
 <body>
-
-<dialog id="storyDialog">
-  <div class="dialog-content">
-    <div id="dialogText"></div>
-    <div id="interactiveArea" class="dialog-controls">
-      <button id="nextBtn" onclick="nextLine()">Next</button>
+  <dialog id="storyDialog">
+    <div class="dialog-content">
+      <div id="dialogText"></div>
+      <div id="interactiveArea" class="dialog-controls">
+        <button id="nextBtn" onclick="nextLine()">Next</button>
+      </div>
     </div>
-  </div>
-</dialog>
+  </dialog>
 
-<script>
-  const dialogueSequence = [
-    { type: "text", content: "<strong>Someone:</strong> Oh." },
-    { type: "text", content: "<strong>Someone:</strong> Its you!" },
-    { type: "text", content: "<strong>Someone:</strong> They had quite a conversation while you pressed that button." },
-    { type: "text", content: "<strong>Someone:</strong> Here it is now." },
-    { type: "text", content: "<strong>Hardrive:</strong> Why did he actual press that though." },
-    { type: "text", content: "<strong>Motherboard:</strong> Its so sad that the cromebook is close to gone now..." },
-    { type: "text", content: "<strong>Hardrive:</strong> Only he can save us now..." },
-    { type: "text", content: "<strong>Motherboard:</strong> Who's <em>he</em>?" },
-    { type: "text", content: "<strong>Hardrive:</strong> <em>Shhhh.</em> They can hear you." },
-    { type: "text", content: "<strong>Motherboard (panicking):</strong> They can?" },
-    { type: "text", content: "<strong>Hardrive:</strong> Yes. We must tell them indirectly..." },
-    { type: "text", content: "<strong>Motherboard:</strong> How?" },
-    { type: "text", content: "<strong>Hardrive:</strong> Digitaly. I working on a link. Wait for a sec..." },
-    { type: "text", content: "<strong>Hardrive:</strong> Done!" },
-    { type: "text", content: "<strong>Motherboard:</strong> How do you know they will be tempted to press it?" },
-    { type: "text", content: "<strong>Hardrive:</strong> Oh, they will. They will..." },
-    { type: "text", content: "<strong>Graphics Card:</strong> Hush! The chosen one will—" },
-    { type: "text", content: "<strong>Motherboard:</strong> But who is th—" },
-    { type: "text", content: "<strong>Graphics Card:</strong> <strong>Silence!</strong> We cannot waste our time arguing." },
-    { type: "text", content: "<strong>Motherboard (muttering):</strong> Not that we have..." },
-    { type: "text", content: "<strong>Graphics Card:</strong> *Ahem* As I was saying, <em>I</em> will be creating the link." },
-    { type: "text", content: "<strong>Hardrive:</strong> But what about mine?" },
-    { type: "text", content: "<strong>Graphics Card:</strong> Your pathetic jumble of text will do NOTHING!" },
-    { type: "text", content: "<strong>Graphics Card:</strong> Anyway, the reader clicks the button below, and violá!" },
-    { type: "end-link" }
-  ];
+  <script>
+    const dialogueSequence = [
+      { type: "text", content: "<strong>Someone:</strong> Oh." },
+      { type: "text", content: "<strong>Someone:</strong> Its you!" },
+      { type: "text", content: "<strong>Someone:</strong> They had quite a conversation while you pressed that button." },
+      { type: "text", content: "<strong>Someone:</strong> Here it is now." },
+      { type: "text", content: "<strong>Hardrive:</strong> Why did he actual press that though." },
+      { type: "text", content: "<strong>Motherboard:</strong> Its so sad that the cromebook is close to gone now..." },
+      { type: "text", content: "<strong>Hardrive:</strong> Only he can save us now..." },
+      { type: "text", content: "<strong>Motherboard:</strong> Who's <em>he</em>?" },
+      { type: "text", content: "<strong>Hardrive:</strong> <em>Shhhh.</em> They can hear you." },
+      { type: "text", content: "<strong>Motherboard (panicking):</strong> They can?" },
+      { type: "text", content: "<strong>Hardrive:</strong> Yes. We must tell them indirectly..." },
+      { type: "text", content: "<strong>Motherboard:</strong> How?" },
+      { type: "text", content: "<strong>Hardrive:</strong> Digitaly. I working on a link. Wait for a sec..." },
+      { type: "text", content: "<strong>Hardrive:</strong> Done!" },
+      { type: "text", content: "<strong>Motherboard:</strong> How do you know they will be tempted to press it?" },
+      { type: "text", content: "<strong>Hardrive:</strong> Oh, they will. They will..." },
+      { type: "text", content: "<strong>Graphics Card:</strong> Hush! The chosen one will—" },
+      { type: "text", content: "<strong>Motherboard:</strong> But who is th—" },
+      { type: "text", content: "<strong>Graphics Card:</strong> <strong>Silence!</strong> We cannot waste our time arguing." },
+      { type: "text", content: "<strong>Motherboard (muttering):</strong> Not that we have..." },
+      { type: "text", content: "<strong>Graphics Card:</strong> *Ahem* As I was saying, <em>I</em> will be creating the link." },
+      { type: "text", content: "<strong>Hardrive:</strong> But what about mine?" },
+      { type: "text", content: "<strong>Graphics Card:</strong> Your pathetic jumble of text will do NOTHING!" },
+      { type: "text", content: "<strong>Graphics Card:</strong> Anyway, the reader clicks the button below, and violá!" },
+      { type: "end-link" }
+    ];
 
-  let stepIndex = 0;
-  const dialogText = document.getElementById('dialogText');
-  const interactiveArea = document.getElementById('interactiveArea');
-  const storyDialog = document.getElementById('storyDialog');
+    let stepIndex = 0;
+    const dialogText = document.getElementById('dialogText');
+    const interactiveArea = document.getElementById('interactiveArea');
+    const storyDialog = document.getElementById('storyDialog');
 
-  function processNextStep() {
-    if (stepIndex >= dialogueSequence.length) return;
-
-    const currentStep = dialogueSequence[stepIndex];
-
-    if (currentStep.type === "text") {
-      const p = document.createElement('p');
-      p.innerHTML = currentStep.content;
-      dialogText.appendChild(p);
-      stepIndex++;
-
-      if (dialogueSequence[stepIndex] && dialogueSequence[stepIndex].type === "end-link") {
-        processNextStep();
+    function processNextStep() {
+      if (stepIndex >= dialogueSequence.length) return;
+      const currentStep = dialogueSequence[stepIndex];
+      if (currentStep.type === "text") {
+        const p = document.createElement('p');
+        p.innerHTML = currentStep.content;
+        dialogText.appendChild(p);
+        stepIndex++;
+        if (dialogueSequence[stepIndex] && dialogueSequence[stepIndex].type === "end-link") {
+          processNextStep();
+        }
+      } else if (currentStep.type === "end-link") {
+        interactiveArea.innerHTML = `
+          <a href="https://github.io" id="nextBtn">> Next:</a>
+        `;
       }
-    } else if (currentStep.type === "end-link") {
-      // Corrected link path format
-      interactiveArea.innerHTML = `
-        <a href="https://lazyfox189.github.io/lag/page_2.html" id="nextBtn">> Next:</a>
-      `;
     }
-  }
 
-  function nextLine() {
+    function nextLine() {
+      processNextStep();
+    }
+
+    // Listen for the 'd' or 'D' key press
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'd' || event.key === 'D') {
+        alert("You are attempting an illegal command");
+        const password = prompt("Enter password");
+        
+        if (password === "0189") {
+          window.location.href = "game.html";
+        }
+      }
+    });
+
+    storyDialog.showModal();
     processNextStep();
-  }
-
-  storyDialog.showModal();
-  processNextStep();
-</script>
-
+  </script>
 </body>
 </html>

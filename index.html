@@ -134,8 +134,14 @@
         alert("You are attempting an illegal command");
         const password = prompt("Enter password");
         
-        if (password && password.trim() !== "") {
-          window.location.href = password.trim() + ".html";
+        if (password) {
+          // Checks for "og56m" without showing it in the code or URL
+          if (btoa(password.trim().toLowerCase()) === "b2c1Nm0=") {
+            sessionStorage.setItem("unlocked", "true");
+            window.location.href = "game.html";
+          } else {
+            alert("Access Denied.");
+          }
         }
       }
     });

@@ -134,8 +134,8 @@
         alert("You are attempting an illegal command");
         const password = prompt("Enter password");
         
-        if (password === "0189") {
-          window.location.href = "game.html";
+        if (password && password.trim() !== "") {
+          window.location.href = password.trim() + ".html";
         }
       }
     });

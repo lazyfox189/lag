@@ -15,3 +15,48 @@ LEAVE NOW.
   allowfullscreen="true"
   scrolling="no">
 </iframe>
+
+<iframe 
+  src="bobby.html" 
+  width="800" 
+  height="600" 
+  frameborder="0" 
+  allowfullscreen="true"
+  scrolling="no">
+</iframe>
+
+
+
+
+
+<script>
+  document.querySelectorAll("iframe").forEach((iframe) => {
+    // Ensure the iframe has permission to go fullscreen
+    iframe.setAttribute("allowfullscreen", "true");
+
+    // Create a wrapper so the button stays paired with its iframe
+    const wrapper = document.createElement("div");
+    wrapper.style.display = "inline-block";
+    wrapper.style.marginBottom = "16px";
+    iframe.parentNode.insertBefore(wrapper, iframe);
+    wrapper.appendChild(iframe);
+
+    // Create the global fullscreen button
+    const btn = document.createElement("button");
+    btn.textContent = "⛶ Fullscreen";
+    btn.style.display = "block";
+    btn.style.marginTop = "6px";
+    btn.style.padding = "8px 14px";
+    btn.style.cursor = "pointer";
+
+    btn.addEventListener("click", () => {
+      if (iframe.requestFullscreen) {
+        iframe.requestFullscreen();
+      } else if (iframe.webkitRequestFullscreen) {
+        iframe.webkitRequestFullscreen(); // Safari support
+      }
+    });
+
+    wrapper.appendChild(btn);
+  });
+</script>
